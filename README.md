@@ -13,6 +13,8 @@ Evaluation over 500 games, compared with a random agent:
 | Average moves per game | 713 | 119 |
 | Average max tile | 957 | 108 |
 
+These numbers come from the evaluation saved in the training notebook. The weights included here (the episode 22,000 checkpoint) reached 1024 or higher in 68% of 500 games and 2048 in 6%.
+
 ## Approach
 
 - **State:** the 4x4 board stored as log2 values and one-hot encoded into 16 channels.
@@ -24,19 +26,19 @@ Evaluation over 500 games, compared with a random agent:
 
 | File | Contents |
 | --- | --- |
-| `2048 (1.1),12.2.26.ipynb` | Environment, model, training and evaluation (written for Google Colab) |
+| `2048_training.ipynb` | Environment, model, training and evaluation (written for Google Colab) |
 | `D3QN.py` | The network |
 | `replay_buffer.py` | Prioritized replay buffer |
 | `Env.py` | Game environment and GUI |
-| `main.py` | Loads a checkpoint and opens the GUI |
-| `2048_checkpoint2.pth` | Saved checkpoint |
-| `2048 with reinforcement learning.docx` | Project report (Hebrew) |
+| `main.py` | Loads the trained weights and opens the GUI |
+| `2048_d3qn_weights.pt` | Trained network weights (episode 22,000) |
+| `project_report_hebrew.docx` | Project report (Hebrew) |
 
 ## Running the GUI
 
 ```
-pip install torch numpy customtkinter
+pip install -r requirements.txt
 python main.py
 ```
 
-Before running, set `checkpoint_path` in `main.py` to the location of your checkpoint file. It currently points to a path on my computer.
+Click **Enable AI Autoplay** to watch the agent play, or use the arrow keys to play yourself.
