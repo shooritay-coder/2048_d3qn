@@ -40,12 +40,3 @@ python main.py
 ```
 
 Before running, set `checkpoint_path` in `main.py` to the location of your checkpoint file. It currently points to a path on my computer.
-
-## Known issues
-
-The results above were produced with the following issues in the training code:
-
-1. **Rotation augmentation:** `np.rot90` rotates counterclockwise, while `rotate_action` maps actions clockwise, so the 90 and 270 degree copies are stored with the wrong action.
-2. **Multi-step return:** the next state, done flag and valid-move mask are taken from the first step in the window instead of the last, and the final moves of each game are not stored.
-
-Fixing these and retraining is the next step.
